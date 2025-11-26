@@ -50,6 +50,8 @@ public class JwtUtil {
 
     public boolean validateToken(String token) {
         try {
+            final String username = extractEmail(token);
+
             Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(token);
             return true;
         } catch (JwtException | IllegalArgumentException e) {
