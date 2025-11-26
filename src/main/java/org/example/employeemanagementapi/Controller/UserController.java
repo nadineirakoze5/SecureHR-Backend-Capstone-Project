@@ -1,7 +1,5 @@
 package org.example.employeemanagementapi.Controller;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -22,74 +20,10 @@ public class UserController {
         this.userService = userService;
     }
 
-//    @Operation(
-//            description = "This end point creates a new user whose email and username must be unique otherwise an error is thrown.",
-//            summary = "User Sign Up",
-//            responses = {
-//                    @ApiResponse(
-//                            description = "Success",
-//                            responseCode = "201"
-//                    ),
-//                    @ApiResponse(
-//                            description = "Bad Request",
-//                            responseCode = "400"
-//                    ),
-//                    @ApiResponse(
-//                            description = "Conflict",
-//                            responseCode = "409"
-//                    ),
-//            }
-//    )
-//    @PostMapping("/auth/register")
-//    public UserResponseDTO register(@Valid @RequestBody RegisterRequest request){
-//        return userService.register(request);
-//    }
-//
-//    @Operation(
-//            description = "This end point logs in an existing user through username and password, then generates a token.",
-//            summary = "User Sign In",
-//            responses = {
-//                    @ApiResponse(
-//                            description = "Success",
-//                            responseCode = "201"
-//                    ),
-//                    @ApiResponse(
-//                            description = "Bad Request",
-//                            responseCode = "400"
-//                    ),
-//                    @ApiResponse(
-//                            description = "Conflict",
-//                            responseCode = "409"
-//                    ),
-//            }
-//    )
-//    @PostMapping("/auth/login")
-//    public String login(@Valid @RequestBody LoginDTO loginDTO){
-//        return userService.verify(loginDTO);
-//    }
-
     @Operation(
             description = "This endpoint shows a single user, the corresponding email and the role." +
                     "P.S.: An ADMIN can access all kinds of ids but a USER can only access their own id alone.",
-            summary = "Get A User By Id",
-            responses = {
-                    @ApiResponse(
-                            description = "Success",
-                            responseCode = "200"
-                    ),
-                    @ApiResponse(
-                            description = "Not Found",
-                            responseCode = "404"
-                    ),
-                    @ApiResponse(
-                            description = "Bad Request",
-                            responseCode = "400"
-                    ),
-                    @ApiResponse(
-                            description = "Conflict",
-                            responseCode = "409"
-                    ),
-            }
+            summary = "Get A User By Id"
     )
     @GetMapping("/user/{id}")
     public UserResponseDTO getUserById(@PathVariable Long id, HttpServletRequest request){
@@ -98,25 +32,7 @@ public class UserController {
 
     @Operation(
             description = "This endpoint allows to patch a User's credentials or for the admin to assign roles to other user's except themself. The rest of the data is conserved as is in the DB.",
-            summary = "Patches A User's credentials",
-            responses = {
-                    @ApiResponse(
-                            description = "Success",
-                            responseCode = "200"
-                    ),
-                    @ApiResponse(
-                            description = "Not Found",
-                            responseCode = "404"
-                    ),
-                    @ApiResponse(
-                            description = "Bad Request",
-                            responseCode = "400"
-                    ),
-                    @ApiResponse(
-                            description = "Conflict",
-                            responseCode = "409"
-                    ),
-            }
+            summary = "Patches A User's credentials"
     )
     @PatchMapping("/user/{id}")
     public UserResponseDTO updateUser(@PathVariable Long id, @Valid @RequestBody UserRequestDTO userRequestDTO, HttpServletRequest request){
@@ -125,21 +41,7 @@ public class UserController {
 
     @Operation(
             description = "This endpoint allows ADMIN role to view all users. This method also renders everything in form of pages and applies some sorting as per the user requirements.",
-            summary = "Get All users with their associated employees",
-            responses = {
-                    @ApiResponse(
-                            description = "Success",
-                            responseCode = "200"
-                    ),
-                    @ApiResponse(
-                            description = "Not Found",
-                            responseCode = "404"
-                    ),
-                    @ApiResponse(
-                            description = "Bad Request",
-                            responseCode = "400"
-                    ),
-            }
+            summary = "Get All users with their associated employees"
     )
     @GetMapping("/user/all")
     public Page<UserResponseDTO> getAllUsers(HttpServletRequest request,
@@ -152,21 +54,7 @@ public class UserController {
 
     @Operation(
             description = "This endpoint allows a USER to delete one's account or the ADMIN to delete any account of choice.",
-            summary = "Deletes A user's Credentials",
-            responses = {
-                    @ApiResponse(
-                            description = "Success/No Content",
-                            responseCode = "204"
-                    ),
-                    @ApiResponse(
-                            description = "Not Found",
-                            responseCode = "404"
-                    ),
-                    @ApiResponse(
-                            description = "Bad Request",
-                            responseCode = "400"
-                    ),
-            }
+            summary = "Deletes A user's Credentials"
     )
     @DeleteMapping("/user/{id}")
     public String delete(@PathVariable Long id, HttpServletRequest request){
