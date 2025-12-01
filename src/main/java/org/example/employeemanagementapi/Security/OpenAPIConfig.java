@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @OpenAPIDefinition(
+
         info = @Info(
                 title = "Employee Management API",
                 description = "This is a simple API that allows users to manage employees. ",
@@ -23,6 +24,11 @@ import org.springframework.context.annotation.Configuration;
                 @Server(
                         description = "Local ENV",
                         url = "http://localhost:8090/"
+                ),
+
+                @Server(
+                        description = "Production Server",
+                        url= "https://securehr-backend-capstone-project-production-8a94.up.railway.app"
                 )
 
         }
